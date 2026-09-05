@@ -1,0 +1,9 @@
+[project]
+name = "binder-dashboard-ops"
+language = "rust"
+
+[skip]
+# Ships only as compiled binaries baked into repo-dashboard's Docker image
+# (see repo-dashboard/Dockerfile) — no standalone image or Helm chart here.
+image = true
+deploy = true

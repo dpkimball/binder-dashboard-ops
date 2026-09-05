@@ -1,0 +1,32 @@
+[package]
+name = "binder-dashboard-ops"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+authors = ["Binder contributors"]
+license = "MIT"
+description = "repo-dashboard hygiene and documentation-review automation, over binder-ai"
+repository = "https://github.com/dpkimball/binder-dashboard-ops"
+readme = "README.md"
+# Private Kellnr registry only — never crates.io. Internal tooling only,
+# no public binary distribution.
+publish = ["dpk"]
+
+[[bin]]
+name = "hygiene_apply"
+path = "src/bin/hygiene_apply.rs"
+
+[[bin]]
+name = "documentation_review"
+path = "src/bin/documentation_review.rs"
+
+[dependencies]
+binder-ai = { version = "0.1.1", registry = "dpk", default-features = false, features = ["ollama"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "net", "sync", "fs", "process", "time", "io-util"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tempfile = "3"
