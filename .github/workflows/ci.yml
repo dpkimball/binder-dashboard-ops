@@ -16,5 +16,7 @@ jobs:
     uses: dpkimball/dpk-ci/.github/workflows/rust-library-ci.yml@master
     with:
       project_name: binder-dashboard-ops
+      path_dep_repo: binder-ai
       runner: product-ci
+      run_publish: false
     secrets: inherit
