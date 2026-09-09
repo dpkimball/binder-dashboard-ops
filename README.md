@@ -1,5 +1,7 @@
 # binder-dashboard-ops
 
+[![CI](https://github.com/dpkimball/binder-dashboard-ops/actions/workflows/ci.yml/badge.svg)](https://github.com/dpkimball/binder-dashboard-ops/actions/workflows/ci.yml)
+
 `repo-dashboard`-specific automation: hygiene findings-apply and
 documentation review, extracted from
 [`binder-ai`](https://github.com/dpkimball/binder-ai) (see
