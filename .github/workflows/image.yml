@@ -1,0 +1,26 @@
+name: Image
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: binder-dashboard-ops-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    uses: dpkimball/dpk-ci/.github/workflows/build-rust-binary-image.yml@master
+    with:
+      project_name: binder-dashboard-ops
+      path_dep_repo: binder-ai
+      needs_kellnr: true
+      runner: product-ci
+    secrets: inherit
