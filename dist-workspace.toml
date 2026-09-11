@@ -1,0 +1,13 @@
+[workspace]
+members = ["cargo:."]
+
+[dist]
+cargo-dist-version = "0.32.0"
+ci = "github"
+installers = []
+targets = ["aarch64-apple-darwin", "x86_64-unknown-linux-gnu"]
+include = ["packaging/LICENSE.txt", "packaging/README.txt"]
+github-build-setup = "cargo-dist/deps-checkout.yml"
+pr-run-mode = "skip"
+source-tarball = false
+allow-dirty = ["ci"]

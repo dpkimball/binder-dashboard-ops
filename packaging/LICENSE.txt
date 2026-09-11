@@ -1,0 +1,14 @@
+BINDER-DASHBOARD-OPS BINARY DISTRIBUTION LICENSE
+=================================================
+
+Copyright (c) 2026 DPK / dpkimball. All rights reserved.
+
+This license applies to the compiled binder-dashboard-ops binaries.
+The source code is privately maintained and is not licensed under this document.
+
+This is not an open-source license.
+
+You may download, install, and execute the Software for internal use within
+your organization. Redistribution requires prior written permission.
+
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND.

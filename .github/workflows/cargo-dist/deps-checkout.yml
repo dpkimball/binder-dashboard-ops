@@ -1,0 +1,30 @@
+# Included by cargo-dist via dist-workspace.toml github-build-setup.
+# binder-dashboard-ops → binder-ai → binder-llm (Kellnr).
+# GitHub-hosted runners cannot reach LAN Kellnr, so we path-checkout both.
+- name: Checkout binder-llm and binder-ai as path dependencies
+  env:
+    GH_TOKEN: ${{ secrets.PAT_WORKFLOWGITACTION || secrets.GH_RELEASES_TOKEN || github.token }}
+  run: |
+    set -euo pipefail
+    for REPO in binder-llm binder-ai; do
+      DEST="${GITHUB_WORKSPACE}/../${REPO}"
+      if [ ! -f "${DEST}/Cargo.toml" ]; then
+        git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/dpkimball/${REPO}.git" "${DEST}"
+      fi
+      test -f "${DEST}/Cargo.toml"
+    done
+    python3 - <<'PY'
+    from pathlib import Path
+    p = Path("../binder-ai/Cargo.toml")
+    t = p.read_text()
+    old = 'binder-llm = { version = "0.1.0", registry = "dpk", default-features = false }'
+    new = 'binder-llm = { path = "../binder-llm", default-features = false }'
+    if old not in t:
+        if 'path = "../binder-llm"' in t:
+            print("binder-llm already path-dependent in binder-ai")
+        else:
+            raise SystemExit("expected binder-llm registry dep not found in binder-ai/Cargo.toml")
+    else:
+        p.write_text(t.replace(old, new, 1))
+        print("rewrote binder-llm dependency to path ../binder-llm in binder-ai")
+    PY
