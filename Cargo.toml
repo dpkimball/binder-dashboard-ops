@@ -8,8 +8,7 @@ license = "MIT"
 description = "repo-dashboard hygiene and documentation-review automation, over binder-ai"
 repository = "https://github.com/dpkimball/binder-dashboard-ops"
 readme = "README.md"
-# Private Kellnr registry only — never crates.io. Internal tooling only,
-# no public binary distribution.
+# Private Kellnr registry only — never crates.io.
 publish = ["dpk"]
 
 [[bin]]
