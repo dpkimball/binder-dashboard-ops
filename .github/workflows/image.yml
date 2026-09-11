@@ -18,4 +18,5 @@ jobs:
       project_name: binder-dashboard-ops
       path_dep_repo: binder-ai
       needs_kellnr: true
+      runner: product-ci
     secrets: inherit
