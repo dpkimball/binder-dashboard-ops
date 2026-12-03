@@ -9,8 +9,8 @@ documentation review, extracted from
 [`docs/specs/scope-boundary-review.md`](https://github.com/dpkimball/binder-ai/blob/master/docs/specs/scope-boundary-review.md)
 in that repo).
 
-This crate is internal tooling, not a public product — no public binary
-distribution, no `*-releases` channel.
+This crate is internal tooling — it ships binaries for use inside
+`repo-dashboard`, not as a general-purpose CLI.
 
 ## Role
 

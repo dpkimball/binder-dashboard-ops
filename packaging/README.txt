@@ -7,4 +7,4 @@ Includes:
   hygiene_apply        — apply hygiene fixes to a repository
   documentation_review — review documentation quality
 
-Source is privately maintained and is not included.
+Source: https://github.com/dpkimball/binder-dashboard-ops
