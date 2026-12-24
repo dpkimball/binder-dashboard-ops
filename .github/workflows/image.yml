@@ -21,6 +21,7 @@ jobs:
     with:
       project_name: binder-dashboard-ops
       path_dep_repo: binder-ai
+      path_dep_repo_2: binder-llm
       needs_kellnr: true
       runner: product-ci
     secrets: inherit
